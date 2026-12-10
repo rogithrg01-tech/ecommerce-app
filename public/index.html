@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaStore | Modern E-Commerce</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" onclick="navigate('catalog')">NovaStore</a>
+      <nav class="nav-links">
+        <button class="nav-btn" onclick="navigate('catalog')">Shop</button>
+        <button class="nav-btn" id="ordersNavBtn" onclick="navigate('orders')" style="display: none;">My Orders</button>
+        <button class="nav-btn cart-btn" onclick="navigate('cart')">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+        <button class="nav-btn auth-btn" id="authNavBtn" onclick="navigate('auth')">Login / Register</button>
+        <button class="nav-btn logout-btn" id="logoutNavBtn" onclick="logout()" style="display: none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Main Content Views -->
+  <main class="container main-content">
+    
+    <!-- 1. Product Listings View -->
+    <section id="catalogView" class="view active">
+      <div class="catalog-header">
+        <h1>Featured Products</h1>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+          <button class="filter-btn" onclick="filterProducts('Electronics', this)">Electronics</button>
+          <button class="filter-btn" onclick="filterProducts('Accessories', this)">Accessories</button>
+          <button class="filter-btn" onclick="filterProducts('Wearables', this)">Wearables</button>
+          <button class="filter-btn" onclick="filterProducts('Bags', this)">Bags</button>
+          <button class="filter-btn" onclick="filterProducts('Home', this)">Home</button>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- 2. Product Details View -->
+    <section id="detailsView" class="view">
+      <button class="back-btn" onclick="navigate('catalog')">&larr; Back to Products</button>
+      <div id="productDetailsContainer" class="details-card"></div>
+    </section>
+
+    <!-- 3. Shopping Cart & Order Processing View -->
+    <section id="cartView" class="view">
+      <h1>Shopping Cart</h1>
+      <div class="cart-layout">
+        <div id="cartItemsContainer" class="cart-items"></div>
+        <div class="checkout-box">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span>Free</span>
+          </div>
+          <hr />
+          <div class="summary-row total-row">
+            <span>Total:</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+
+          <form id="checkoutForm" onsubmit="placeOrder(event)">
+            <label for="shippingAddress">Shipping Address</label>
+            <textarea id="shippingAddress" rows="3" placeholder="123 Main St, City, Country" required></textarea>
+            <button type="submit" class="primary-btn full-width">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. User Orders History View -->
+    <section id="ordersView" class="view">
+      <h1>Order History</h1>
+      <div id="ordersContainer" class="orders-list"></div>
+    </section>
+
+    <!-- 5. Login / Registration View -->
+    <section id="authView" class="view">
+      <div class="auth-container">
+        <div class="auth-tabs">
+          <button id="loginTab" class="active" onclick="toggleAuthMode('login')">Login</button>
+          <button id="registerTab" onclick="toggleAuthMode('register')">Register</button>
+        </div>
+        <form id="authForm" onsubmit="handleAuth(event)">
+          <div id="nameGroup" style="display: none;">
+            <label for="authName">Full Name</label>
+            <input type="text" id="authName" placeholder="Jane Doe" />
+          </div>
+          <div>
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="authSubmitBtn" class="primary-btn full-width">Login</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
